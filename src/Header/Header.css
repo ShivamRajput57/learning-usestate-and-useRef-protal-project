@@ -1,0 +1,16 @@
+
+*{
+    margin: 0;
+    padding:0;
+    box-sizing: border-box;
+}
+
+.NavBar{
+    background-color: brown;
+
+    padding: 10px;
+
+}
+.NavBar h1{
+    margin-left: 10px;
+}

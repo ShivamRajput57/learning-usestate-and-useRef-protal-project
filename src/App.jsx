@@ -1,5 +1,6 @@
 import { useState } from 'react'
-
+import Header from './Header/Header'
+import Products from './Products/Products'
 
 
 function App() {
@@ -7,7 +8,8 @@ function App() {
 
   return (
     <>
-      
+      <Header />
+      <Products />
     </>
   )
 }

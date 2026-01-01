@@ -1,0 +1,22 @@
+[
+    {
+        "id": 1,
+        "name": "laptop",
+        "image": "laptop"
+    },
+    {
+        "id": 2,
+        "name": "mobile",
+        "image": "mobile"
+    },
+    {
+        "id": 3,
+        "name": "headphone",
+        "image": "headphone"
+    },
+    {
+        "id": 4,
+        "name": "smartwatch",
+        "image": "smartwatch"
+    }
+]
