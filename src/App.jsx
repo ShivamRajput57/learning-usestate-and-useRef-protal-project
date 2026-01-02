@@ -2,10 +2,12 @@ import { use, useState } from 'react'
 import Header from './Header/Header'
 import Products from './Products/Products'
 import Cart from './Cart/Cart'
+import AddProduct from './AddProduct/AddProduct'
 
 
 function App() {
   let [showCart ,setCart]  = useState(false)
+  let [showProduct ,setProdcut]  = useState(false)
   let [cartItem ,setCartItems] = useState([])
   let openCart = ()=>{
     setCart(() => true);
@@ -14,6 +16,15 @@ function App() {
 
   let closeCart = () =>{
     setCart(() => false);
+  }
+
+  let openProduct = ()=>{
+    setProdcut(() => true);
+  }
+  
+
+  let closeProduct = () =>{
+    setProdcut(() => false);
   }
 
   let addToCart =(id, name ,image ,quantity)=>{
@@ -83,8 +94,9 @@ function App() {
 
   return (
     <>
-      <Header openCart ={openCart} />
+      <Header openCart ={openCart}  openProduct={openProduct}/>
       <Products addToCart ={addToCart}/>
+      <AddProduct showProduct ={showProduct} closeProduct={closeProduct}  />
       <Cart showCart ={showCart} closeCart={closeCart} cartData ={cartItem} incQuantity ={incQuantity} decQuantity={decQuantity} />
     </>
   )

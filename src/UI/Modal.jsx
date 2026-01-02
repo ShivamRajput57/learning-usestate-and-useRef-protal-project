@@ -1,12 +1,12 @@
 
 import './Modal.css'
 
-function Model({showCart  ,closeCart ,children}){
-    if (!showCart){
+function Model({show  ,close ,children}){
+    if (!show){
         return null;
     }
     return(
-        <div className="backDrop" onClick={closeCart}>
+        <div className="backDrop" onClick={close}>
             <div className="modal" onClick={(e) => e.stopPropagation()}>{children}</div>
 
         </div>

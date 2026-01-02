@@ -34,7 +34,7 @@ function Cart({showCart , closeCart ,cartData ,incQuantity,decQuantity}){
     
     return (
         // {here we display the model}
-        <Model showCart={showCart}  closeCart={closeCart}> 
+        <Model show={showCart}  close={closeCart}> 
         {console.log(cartData)}
             
 
