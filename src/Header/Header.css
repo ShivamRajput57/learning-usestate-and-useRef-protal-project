@@ -9,8 +9,18 @@
     background-color: brown;
 
     padding: 10px;
+    display: flex;
+    justify-content: space-between;
 
 }
 .NavBar h1{
     margin-left: 10px;
+}
+
+.headerbtn{
+    background-color: yellow;
+    padding: 5px 15px;
+    margin-left: 15px;
+    margin-right: 15px;
+    border-radius: 15px;
 }
