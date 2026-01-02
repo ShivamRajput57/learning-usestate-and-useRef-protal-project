@@ -1,0 +1,65 @@
+.CartCard{
+    display: flex;
+    align-items: center;
+    border: 1px solid #ccc;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+}
+
+.itemDetail{
+    flex: 1;
+    margin-left: 15px;
+}
+.itemDetail img{
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+}
+.itemDetail h3{
+    margin-bottom: 5px;
+}
+
+.quantityDetail{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.quantityBtn{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.plusBtn, .minusBtn{
+    width: 30px;
+    height: 30px;
+    font-size: 18px;
+    cursor: pointer;
+
+    border: none;
+    border-radius: 5px;
+    background-color: yellowgreen;
+    color: white;
+    font-weight: bold;
+
+}
+.closeCartBtn, .checkOutCartBtn{
+    width: 100px;
+    padding: 10px;
+    margin: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: teal;
+    color: white;
+    font-weight: bold;
+}
+.checkOutCartBtn{
+    background-color: green;
+}
+.closeCartBtn{
+    background-color: red;
+}
+.closeCartBtn:hover, .checkOutCartBtn:hover{
+    opacity: 0.8;
+}

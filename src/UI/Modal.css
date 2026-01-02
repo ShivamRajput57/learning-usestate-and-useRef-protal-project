@@ -13,10 +13,14 @@
 }
 
 .modal{
-    width: 400px;
-    height: 300px;
+    min-width: 800px;
     background-color: white;
     border-radius: 10px;
     padding: 20px;
     text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.26);
+    z-index: 101;
+    max-height: 80vh;
+    overflow-y: auto;
+
 }

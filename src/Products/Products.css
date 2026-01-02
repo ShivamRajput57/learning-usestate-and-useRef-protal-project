@@ -49,3 +49,12 @@
     border-radius: 5px;
     cursor: pointer;
 }
+
+.addToCart:hover {
+    background-color: darkcyan;
+
+}
+
+.addToCart:active {
+    transform: scale(0.98);
+}
