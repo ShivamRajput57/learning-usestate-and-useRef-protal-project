@@ -1,7 +1,5 @@
 import "./Products.css";
 
-import Data from "../Data/Data.json";
-
 function Product({ id, name, image ,addToCart }) {
     const imgSrc = new URL(`../assets/${image}.jpg`, import.meta.url).href; // vite-friendly asset resolution
     return (
@@ -15,11 +13,11 @@ function Product({ id, name, image ,addToCart }) {
     );
 }
 
-export default function Products({addToCart}) {
+export default function Products({addToCart, allProduct}) {
     return (
         <div className="ProductsContainer">
             <ul className="allProduct">
-                {Data.map((item, idx) => {
+                {allProduct.map((item, idx) => {
                     console.log("hi");
                     return (
                         <Product

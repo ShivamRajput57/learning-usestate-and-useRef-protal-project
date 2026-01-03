@@ -4,11 +4,13 @@ import Products from './Products/Products'
 import Cart from './Cart/Cart'
 import AddProduct from './AddProduct/AddProduct'
 
+import Data from "./Data/Data.json";
 
 function App() {
   let [showCart ,setCart]  = useState(false)
   let [showProduct ,setProdcut]  = useState(false)
   let [cartItem ,setCartItems] = useState([])
+  let [allProduct,setallProduct] = useState(Data)
   let openCart = ()=>{
     setCart(() => true);
   }
@@ -92,11 +94,26 @@ function App() {
     console.log(idx)
   }
 
+  let addNewProduct = (name)=>{
+    let newProduct ={
+        "id": allProduct.length +1,
+        "name": name,
+        "image": "default"
+    }
+    setallProduct((prev)=>{
+      return [...prev ,newProduct]
+    })
+    setProdcut(false)
+  }
+
   return (
     <>
-      <Header openCart ={openCart}  openProduct={openProduct}/>
-      <Products addToCart ={addToCart}/>
-      <AddProduct showProduct ={showProduct} closeProduct={closeProduct}  />
+      <Header openCart ={openCart}  openProduct={openProduct} />
+      <Products addToCart ={addToCart} allProduct ={allProduct} />
+      <AddProduct 
+      showProduct ={showProduct} 
+      closeProduct={closeProduct} 
+      addNewProduct={addNewProduct} />
       <Cart showCart ={showCart} closeCart={closeCart} cartData ={cartItem} incQuantity ={incQuantity} decQuantity={decQuantity} />
     </>
   )
