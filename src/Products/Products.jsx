@@ -1,6 +1,8 @@
 import "./Products.css";
-
-function Product({ id, name, image ,addToCart }) {
+import appContext from "../store/app-context";
+import { useContext } from "react";
+function Product({ id, name, image  }) {
+    const {addToCart} = useContext(appContext)
     const imgSrc = new URL(`../assets/${image}.jpg`, import.meta.url).href; // vite-friendly asset resolution
     return (
         <div className="card">
@@ -13,7 +15,8 @@ function Product({ id, name, image ,addToCart }) {
     );
 }
 
-export default function Products({addToCart, allProduct}) {
+export default function Products() {
+    let {addToCart,allProduct}=useContext(appContext)
     return (
         <div className="ProductsContainer">
             <ul className="allProduct">
@@ -25,7 +28,7 @@ export default function Products({addToCart, allProduct}) {
                             id={item.id}
                             name={item.name}
                             image={item.image}
-                            addToCart ={addToCart}
+                            
                         />
                     );
                 })}

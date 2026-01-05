@@ -1,11 +1,13 @@
 import Model from "../UI/Modal"
 import "../Cart/ShowCartItem.css"
 import "./AddProduct.css"
-import { useState } from "react";
+import { useContext, useState } from "react";
+import appContext from "../store/app-context";
 // import { useRef } from "react";
 
-function AddProduct({showProduct,closeProduct ,addNewProduct}){
+function AddProduct(){
     // let nameRef = useRef("sam")
+    let {showProduct,closeProduct,addNewProduct} = useContext(appContext)
 
     let [currProductName , setcurrProductName] = useState("");
     function addToAllProduct(event){
