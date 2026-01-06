@@ -31,6 +31,8 @@ const AppProvider = ({ children }) => {
 
                 setAllProduct(products);
                 setloading(false)
+                console.log("allProduct", allProduct);
+                console.log(products);
             } catch (err) {
                 console.error("error fetching products", err);
                 setloading(false)
@@ -120,11 +122,40 @@ const AppProvider = ({ children }) => {
             name: name,
             image: "default",
         };
-        setallProduct((prev) => {
+        setAllProduct((prev) => {
             return [...prev, newProduct];
         });
+
         setProdcut(false);
+        addProductToDataBase(newProduct);
     };
+    let addProductToDataBase = async (product) => {
+        try {
+            console.log("hi");
+            const response = await fetch(
+                "https://learnreact-2c47a-default-rtdb.firebaseio.com/products.json",
+                {
+                    method: "POST",
+                    headers: {
+                        "content-type": "application/json",
+                    },
+                    body: JSON.stringify(product),
+                }
+            );
+            if (!response.ok) {
+                throw new Error("Failed to fetch products");
+            }
+
+            let data = await response.json();
+            console.log("fetched", data);
+
+        } catch (err) {
+            console.error("error fetching products", err);
+        }
+    };
+
+
+
     let appContextValue = {
         showCart,
         showProduct,
