@@ -1,13 +1,45 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import appContext from "./app-context";
-
-import Data from "../Data/Data.json";
+// import Data from "../Data/Data.json";
 
 const AppProvider = ({ children }) => {
     let [showCart, setCart] = useState(false);
     let [showProduct, setProdcut] = useState(false);
     let [cartItem, setCartItems] = useState([]);
-    let [allProduct, setallProduct] = useState(Data);
+    let [allProduct, setAllProduct] = useState([]);
+
+    let [loading ,setloading] = useState(false)
+    useEffect(() => {
+        const getDataFromFireBase = async () => {
+            try {
+                console.log("hi");
+                setloading(true)
+                const response = await fetch(
+                    "https://learnreact-2c47a-default-rtdb.firebaseio.com/products.json"
+                );
+                if (!response.ok) {
+                    throw new Error("Failed to fetch products");
+                }
+                const data = await response.json();
+                console.log("fetched", data);
+
+                const products = Array.isArray(data)
+                    ? data
+                    : data
+                    ? Object.values(data)
+                    : [];
+
+                setAllProduct(products);
+                setloading(false)
+            } catch (err) {
+                console.error("error fetching products", err);
+                setloading(false)
+            }
+        };
+
+        getDataFromFireBase();
+    }, []);
+
     let openCart = () => {
         setCart(() => true);
     };
@@ -98,6 +130,7 @@ const AppProvider = ({ children }) => {
         showProduct,
         cartItem,
         allProduct,
+        loading,
         openCart,
         closeCart,
         openProduct,

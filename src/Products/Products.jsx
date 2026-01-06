@@ -16,9 +16,16 @@ function Product({ id, name, image  }) {
 }
 
 export default function Products() {
-    let {addToCart,allProduct}=useContext(appContext)
+    let {addToCart,allProduct ,loading}=useContext(appContext)
+    if(loading){
+        return <h2 style={{textAlign: "center",margin: "20px"}}>Loading....</h2>
+    }
     return (
         <div className="ProductsContainer">
+            {/* here errro come for crating loading state */}
+            
+
+
             <ul className="allProduct">
                 {allProduct.map((item, idx) => {
                     console.log("hi");

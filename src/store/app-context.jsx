@@ -5,6 +5,7 @@ const appContext = createContext({
     showProduct: false,
     cartItem: [],
     allProduct: [],
+    loading :false,
     openCart: () => {},
     closeCart: () => {},
     openProduct: () => {},
